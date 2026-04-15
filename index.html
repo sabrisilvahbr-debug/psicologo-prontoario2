@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prontuário Psicológico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(to right, #8e44ad, #3498db);
+        }
+        .card {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    <div class="card rounded-lg shadow-lg bg-white max-w-4xl w-full p-8 mx-4">
+        <h1 class="text-2xl font-bold text-center text-gray-800">Prontuário Psicológico</h1>
+        <form id="prontuarioForm" class="mt-6">
+            <div class="grid gap-6">
+                <!-- Section for Identificação do Paciente -->
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-700">Identificação do Paciente</h2>
+                    <div class="grid gap-4 mt-4 sm:grid-cols-3">
+                        <input type="text" name="nome" placeholder="Nome do Paciente" class="p-3 border rounded-lg focus:outline-none focus:ring focus:ring-indigo-400">
+                        <input type="number" name="idade" placeholder="Idade" class="p-3 border rounded-lg focus:outline-none focus:ring focus:ring-indigo-400">
+                        <input type="text" name="genero" placeholder="Gênero" class="p-3 border rounded-lg focus:outline-none focus:ring focus:ring-indigo-400">
+                    </div>
+                </div>
+                <!-- Section for Data e Hora da Sessão -->
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-700">Data e Hora da Sessão</h2>
+                    <div class="grid gap-4 mt-4 sm:grid-cols-2">
+                        <input type="date" name="data" placeholder="Data" class="p-3 border rounded-lg focus:outline-none focus:ring focus:ring-indigo-400">
+                        <input type="time" name="hora" placeholder="Hora" class="p-3 border rounded-lg focus:outline-none focus:ring focus:ring-indigo-400">
+                    </div>
+                </div>
+                <!-- Other Sections -->
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-700">Queixa Principal</h2>
+                    <textarea name="queixa" placeholder="Descreva a queixa principal..." class="p-3 border rounded-lg w-full resize-none focus:outline-none focus:ring focus:ring-indigo-400"></textarea>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-700">Resumo da Sessão</h2>
+                    <textarea name="resumo" placeholder="Descreva o resumo da sessão..." class="p-3 border rounded-lg w-full resize-none focus:outline-none focus:ring focus:ring-indigo-400"></textarea>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-700">Estado Emocional Observado</h2>
+                    <textarea name="emocional" placeholder="Descreva o estado emocional..." class="p-3 border rounded-lg w-full resize-none focus:outline-none focus:ring focus:ring-indigo-400"></textarea>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-700">Intervenções Realizadas</h2>
+                    <textarea name="intervencoes" placeholder="Descreva as intervenções realizadas..." class="p-3 border rounded-lg w-full resize-none focus:outline-none focus:ring focus:ring-indigo-400"></textarea>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-700">Evolução do Paciente</h2>
+                    <textarea name="evolucao" placeholder="Descreva a evolução do paciente..." class="p-3 border rounded-lg w-full resize-none focus:outline-none focus:ring focus:ring-indigo-400"></textarea>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-700">Observações Importantes</h2>
+                    <textarea name="observacoes" placeholder="Adicione observações relevantes..." class="p-3 border rounded-lg w-full resize-none focus:outline-none focus:ring focus:ring-indigo-400"></textarea>
+                </div>
+            </div>
+            <div class="mt-6 text-center">
+                <button type="button" id="generateButton" class="bg-indigo-600 text-white py-3 px-6 rounded-lg shadow-lg hover:bg-indigo-700 transition">
+                    Gerar Prontuário
+                </button>
+            </div>
+        </form>
+
+        <div id="output" class="mt-8 hidden bg-gray-50 p-6 rounded-lg shadow-lg">
+            <h2 class="text-xl font-bold text-gray-800">Prontuário Gerado:</h2>
+            <pre class="mt-4 text-gray-700 font-mono whitespace-pre-wrap"></pre>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('prontuarioForm');
+        const outputDiv = document.getElementById('output');
+        const outputPre = outputDiv.querySelector('pre');
+        const generateButton = document.getElementById('generateButton');
+
+        generateButton.addEventListener('click', () => {
+            const formData = new FormData(form);
+            const prontuario = {
+                Identificação_do_Paciente: {
+                    Nome: formData.get('nome') || 'Não informado',
+                    Idade: formData.get('idade') ? formData.get('idade') + ' anos' : 'Não informado',
+                    Gênero: formData.get('genero') || 'Não informado',
+                },
+                Data_e_Hora_da_Sessão: {
+                    Data: formData.get('data') || 'Não informado',
+                    Hora: formData.get('hora') || 'Não informado',
+                },
+                Queixa_Principal: formData.get('queixa') || 'Não informado',
+                Resumo_da_Sessão: formData.get('resumo') || 'Não informado',
+                Estado_Emocional_Observado: formData.get('emocional') || 'Não informado',
+                Intervenções_Realizadas: formData.get('intervencoes') || 'Não informado',
+                Evolução_do_Paciente: formData.get('evolucao') || 'Não informado',
+                Observações_Importantes: formData.get('observacoes') || 'Não informado',
+            };
+
+            outputPre.textContent = JSON.stringify(prontuario, null, 2);
+            outputDiv.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
